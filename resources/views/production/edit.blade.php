@@ -1,13 +1,13 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center gap-3">
-            <a href="{{ route('dashboard') }}" class="text-gray-400 hover:text-gray-600 transition">
+            <a href="{{ route('order.index') }}" class="text-gray-400 hover:text-gray-600 transition">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                 </svg>
             </a>
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                🔧 Update Progress Workshop - Tim Produksi
+                Update Progress - Tim Produksi
             </h2>
         </div>
     </x-slot>
@@ -17,7 +17,7 @@
 
             @if(session('success'))
             <div class="mb-4 bg-green-50 border border-green-200 text-green-700 px-5 py-4 rounded-xl text-sm font-medium">
-                ✅ {{ session('success') }}
+                {{ session('success') }}
             </div>
             @endif
 
@@ -27,11 +27,11 @@
             @endphp
             @if($sisa <= 1)
             <div class="mb-4 bg-red-50 border border-red-200 px-5 py-4 rounded-xl text-sm font-bold text-red-700 animate-pulse">
-                🔥 DEADLINE {{ $sisa < 0 ? 'TERLAMBAT '.abs($sisa).' HARI' : ($sisa == 0 ? 'HARI INI!' : 'BESOK!') }}
+                DEADLINE {{ $sisa < 0 ? 'TERLAMBAT '.abs($sisa).' HARI' : ($sisa == 0 ? 'HARI INI!' : 'BESOK!') }}
             </div>
             @elseif($sisa <= 3)
             <div class="mb-4 bg-yellow-50 border border-yellow-200 px-5 py-4 rounded-xl text-sm font-semibold text-yellow-700">
-                ⚠️ Deadline {{ \Carbon\Carbon::parse($order->deadline)->format('d M Y') }} ({{ $sisa }} hari lagi)
+                Deadline {{ \Carbon\Carbon::parse($order->deadline)->format('d M Y') }} ({{ $sisa }} hari lagi)
             </div>
             @endif
 
@@ -47,53 +47,58 @@
                     <p><strong class="text-gray-500">Bahan:</strong> {{ $order->jenis_bahan ?? '-' }}</p>
                     <p><strong class="text-gray-500">Finishing:</strong> {{ $order->finishing ?? 'Tidak ada' }}</p>
                     <p><strong class="text-gray-500">Deadline:</strong> <span class="font-bold text-gray-800">{{ \Carbon\Carbon::parse($order->deadline)->format('d M Y') }}</span></p>
+                    <p><strong class="text-gray-500">Status Saat Ini:</strong> <span class="font-bold text-orange-600">{{ $order->status_paling_akhir }}</span></p>
                     @if($order->keterangan)
                     <div class="mt-2 p-2.5 bg-yellow-50 border border-yellow-100 rounded-lg text-yellow-800">
-                        📝 {{ $order->keterangan }}
+                        {{ $order->keterangan }}
                     </div>
                     @endif
                 </div>
 
-                {{-- Form Update Produksi --}}
-                <form action="{{ route('production.update', $order->id) }}" method="POST" class="space-y-4">
+                {{-- Form — pakai route yang sama dengan admin --}}
+                <form action="{{ route('order.updateStatus', $order->id) }}" method="POST" class="space-y-4">
                     @csrf
                     @method('PATCH')
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Status Tahap Produksi</label>
-                        <select name="status_produksi"
-                                class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500 sm:text-sm">
-                            <option value="Antrean"  {{ $production->status_produksi == 'Antrean'  ? 'selected' : '' }}>1. Antrean Workshop</option>
-                            <option value="Cetak"    {{ $production->status_produksi == 'Cetak'    ? 'selected' : '' }}>2. Proses Cetak / Mesin</option>
-                            <option value="Finishing"{{ $production->status_produksi == 'Finishing'? 'selected' : '' }}>3. Finishing (Potong / Mata Ayam / Bingkai)</option>
-                            <option value="Selesai"  {{ $production->status_produksi == 'Selesai'  ? 'selected' : '' }}>4. Selesai Produksi (Siap Kirim)</option>
+                        <label class="block text-sm font-medium text-gray-700">Alihkan Status Ke:</label>
+                        <select name="status" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                            <option value="Antrean"          {{ $order->status_paling_akhir == 'Antrean'          ? 'selected' : '' }}>Antrean</option>
+                            <option value="Produksi"         {{ $order->status_paling_akhir == 'Produksi'         ? 'selected' : '' }}>Produksi</option>
+                            <option value="Siap Kirim"       {{ $order->status_paling_akhir == 'Siap Kirim'       ? 'selected' : '' }}>Siap Kirim</option>
+                            <option value="Pengiriman"       {{ $order->status_paling_akhir == 'Pengiriman'       ? 'selected' : '' }}>Pengiriman</option>
+                            <option value="Pemasangan"       {{ $order->status_paling_akhir == 'Pemasangan'       ? 'selected' : '' }}>Pemasangan</option>
+                            <option value="Selesai Dipasang" {{ $order->status_paling_akhir == 'Selesai Dipasang' ? 'selected' : '' }}>Selesai Dipasang</option>
+                            <option value="Diterima"         {{ $order->status_paling_akhir == 'Diterima'         ? 'selected' : '' }}>Diterima</option>
+                            <option value="Selesai"          {{ $order->status_paling_akhir == 'Selesai'          ? 'selected' : '' }}>Selesai</option>
+                            <option value="Batal"            {{ $order->status_paling_akhir == 'Batal'            ? 'selected' : '' }}>Batal / Cancel</option>
                         </select>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Catatan Produksi (Opsional)</label>
-                        <textarea name="catatan_produksi" rows="3"
-                                  placeholder="Contoh: Mesin overheat, bahan habis, dsb..."
-                                  class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500 sm:text-sm">{{ $production->catatan_produksi }}</textarea>
+                        <label class="block text-sm font-medium text-gray-700">Catatan (opsional)</label>
+                        <textarea name="catatan" rows="2" placeholder="Catatan perubahan status..."
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"></textarea>
                     </div>
 
-                    <div class="flex justify-between items-center pt-2">
-                        <a href="{{ route('order.track', $order->id) }}"
-                           class="text-sm text-indigo-600 hover:underline">
-                            📋 Riwayat Status
+                    <div class="flex justify-end gap-3 border-t border-gray-100 pt-4">
+                        <a href="{{ route('order.index') }}"
+                            style="display:inline-flex;align-items:center;padding:8px 16px;background:#e5e7eb;color:#374151;border-radius:6px;font-size:14px;font-weight:500;text-decoration:none">
+                            Kembali
                         </a>
-                        <div class="flex gap-3">
-                            <a href="{{ route('dashboard') }}"
-                               class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium">
-                                Kembali
-                            </a>
-                            <button type="submit"
-                                    class="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition">
-                                🔧 Perbarui Status
-                            </button>
-                        </div>
+                        <button type="submit"
+                            style="display:inline-flex;align-items:center;padding:8px 16px;background:#2563eb;color:#ffffff;border:none;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer">
+                            Simpan
+                        </button>
                     </div>
                 </form>
+
+                <div class="pt-3">
+                    <a href="{{ route('order.track', $order->id) }}"
+                       class="text-sm text-indigo-600 hover:underline">
+                        Riwayat Status
+                    </a>
+                </div>
 
             </div>
         </div>

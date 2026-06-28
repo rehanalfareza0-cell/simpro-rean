@@ -7,7 +7,7 @@
             </svg>
         </a>
         <h2 class="font-bold text-xl text-gray-800 dark:text-gray-200">
-            {{ isset($order) ? '✏️ Edit Pesanan' : '➕ Tambah Pesanan Baru' }}
+            {{ isset($order) ? 'Edit Pesanan' : 'Tambah Pesanan Baru' }}
         </h2>
     </div>
 </x-slot>
@@ -33,7 +33,7 @@
 
         @if($errors->any())
         <div class="mb-4 bg-red-50 border border-red-200 text-red-700 px-5 py-4 rounded-2xl text-sm">
-            <strong class="block mb-1">⚠️ Ada kesalahan:</strong>
+            <strong class="block mb-1">Ada kesalahan:</strong>
             <ul class="list-disc list-inside space-y-0.5">
                 @foreach($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -48,7 +48,7 @@
 
             {{-- INFO DASAR --}}
             <div class="form-card mb-4">
-                <p class="form-section-title">📋 Informasi Pesanan</p>
+                <p class="form-section-title">Informasi Pesanan</p>
 
                 <div class="grid-2">
                     <div class="field-group">
@@ -166,7 +166,7 @@
             </div>
 
             <button type="submit" class="btn-primary">
-                {{ isset($order) ? '💾 Simpan Perubahan' : '🚀 Buat Pesanan' }}
+                {{ isset($order) ? 'Simpan Perubahan' : 'Buat Pesanan' }}
             </button>
         </form>
     </div>

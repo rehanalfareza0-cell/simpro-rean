@@ -7,7 +7,7 @@
             </svg>
         </a>
         <div>
-            <h2 class="font-bold text-xl text-gray-800">📋 Riwayat Proses</h2>
+            <h2 class="font-bold text-xl text-gray-800">Riwayat Proses</h2>
             <p class="text-sm text-gray-500">{{ $order->no_invoice }} — {{ $order->nama_pelanggan }}</p>
         </div>
     </div>
@@ -59,7 +59,7 @@
             </div>
             @if($order->keterangan)
             <div class="mt-3 p-3 bg-yellow-50 border border-yellow-100 rounded-xl text-sm text-yellow-800">
-                📝 {{ $order->keterangan }}
+                {{ $order->keterangan }}
             </div>
             @endif
         </div>
@@ -74,15 +74,15 @@
                 <div class="timeline-item">
                     <div class="timeline-dot status-dot-{{ $s->status }}">
                         @switch($s->status)
-                            @case('Antrean')    ⏳ @break
-                            @case('Produksi')   🔧 @break
-                            @case('Siap Kirim') 📦 @break
-                            @case('Pengiriman') 🚚 @break
-                            @case('Pemasangan') 🔨 @break
-                            @case('Selesai')    ✅ @break
-                            @case('Pending')    ⏸️ @break
-                            @case('Batal')      ❌ @break
-                            @default            📌
+                            @case('Antrean')        A @break
+                            @case('Produksi')       P @break
+                            @case('Siap Kirim')     SK @break
+                            @case('Pengiriman')     KR @break
+                            @case('Pemasangan')     PS @break
+                            @case('Selesai')        SL @break
+                            @case('Pending')        PD @break
+                            @case('Batal')          BT @break
+                            @default                - 
                         @endswitch
                     </div>
                     <div class="timeline-line"></div>
